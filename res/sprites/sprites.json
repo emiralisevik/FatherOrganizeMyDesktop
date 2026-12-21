@@ -1,0 +1,22 @@
+{
+  "frame_w": 64,
+  "frame_h": 62,
+  "anims": {
+    "idle": {
+      "frames": 4,
+      "ms": 250
+    },
+    "busy": {
+      "frames": 8,
+      "ms": 85
+    },
+    "scream": {
+      "frames": 6,
+      "ms": 90
+    },
+    "approve": {
+      "frames": 4,
+      "ms": 180
+    }
+  }
+}

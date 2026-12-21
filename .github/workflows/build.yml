@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python deps (training checks only)
+        run: python -m pip install numpy pillow
+      - name: Validate organizer dataset
+        working-directory: training/organizer
+        run: python validate.py data/handwritten.jsonl data/generated.jsonl
+      - name: Regenerate cross-language test vectors
+        run: python training/common/make_vectors.py
+      - name: Tests (temp dirs + mocked desktop only)
+        run: cargo test --all-targets
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Release build
+        run: cargo build --release
+      - name: Smoke test (read-only)
+        shell: pwsh
+        run: |
+          ./target/release/fomd.exe --version | Out-Host
+          ./target/release/fomd.exe --bench | Out-Host
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fomd-windows-x64
+          path: |
+            target/release/fomd.exe
+            LICENSE
+            README.md

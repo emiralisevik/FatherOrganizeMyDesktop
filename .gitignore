@@ -1,0 +1,8 @@
+/target
+__pycache__/
+*.pyc
+training/inspector/data/
+training/organizer/runs/
+training/inspector/runs/
+training/organizer/data/dataset.jsonl
+training/*/*.log
