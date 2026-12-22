@@ -45,7 +45,7 @@ Everything runs offline. No accounts, no telemetry, no background service, no cl
 |---|---|
 | **Shortcuts** | Shortcuts are packed into a few compact, Fences-style blocks (Games, Creative, Utilities…) in the top-left corner. One-icon sections are merged into *Other*. Files stay exactly where they are. |
 | **Folders** | Loose files go into descriptive folders (`Pictures`, `Screenshots`, `PDFs`, `School`, `Installers`, `Code Projects`…). Empty categories get no folder. Existing folders are preserved. |
-| **F.E.A.O.** | *Fuck Everything And Organize.* All of the above, plus broken and duplicate shortcuts are **staged** (not deleted), folders are grouped, and clutter is consolidated. |
+| **F.E.A.O.** | *$$$$ Everything And Organize.* All of the above, plus broken and duplicate shortcuts are **staged** (not deleted), folders are grouped, and clutter is consolidated. |
 
 Grouping: **By purpose**, **By usage** (when Windows' own usage data is reliable), **By color** (dominant icon hue), or **Automatic**.
 
